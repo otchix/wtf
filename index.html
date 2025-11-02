@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="customlight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyrillic Coach: Learn Russian</title>
+
+  <!-- DaisyUI and Tailwind CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Customizations -->
+  <style type="text/css">
+    /*
+      This sets up our custom themes for DaisyUI.
+      We set data-theme on the html tag to apply one.
+    */
+    html[data-theme='customlight'] {
+      color-scheme: light;
+      --p: 197 93% 48%;   /* primary: #0ea5e9 */
+      --pc: 0 0% 100%;    /* primary-content: white */
+      --s: 158 82% 39%;   /* secondary: #10b981 */
+      --sc: 0 0% 100%;    /* secondary-content: white */
+      --a: 195 89% 51%;   /* accent: #1d9bf0 */
+      --n: 215 19% 29%;   /* neutral: #3d4451 */
+      --b1: 0 0% 100%;    /* base-100: #ffffff */
+      --b2: 220 13% 96%;   /* base-200: #f1f5f9 */
+      --b3: 220 14% 91%;   /* base-300: #e2e8f0 */
+      --bc: 225 10% 20%;   /* base-content (text-primary): #2d343f */
+      --su: 158 82% 39%;   /* success (same as secondary) */
+      --wa: 43 96% 56%;    /* warning: #fbbd23 */
+      --er: 0 86% 67%;     /* error: #f87272 */
+    }
+
+    html[data-theme='customdark'] {
+      color-scheme: dark;
+      --p: 197 93% 48%;   /* primary: #0ea5e9 */
+      --pc: 0 0% 100%;    /* primary-content: white */
+      --s: 158 82% 39%;   /* secondary: #10b981 */
+      --sc: 0 0% 100%;    /* secondary-content: white */
+      --a: 195 89% 51%;   /* accent: #1d9bf0 */
+      --n: 215 19% 29%;   /* neutral: #3d4451 */
+      --b1: 215 31% 18%;   /* base-100: #1e293b */
+      --b2: 215 28% 26%;   /* base-200: #334155 */
+      --b3: 214 24% 33%;   /* base-300: #475569 */
+      --bc: 210 40% 98%;   /* base-content (text-primary): #f8fafc */
+      --su: 158 82% 39%;   /* success (same as secondary) */
+      --wa: 43 96% 56%;   /* warning: #fbbd23 */
+      --er: 0 86% 67%;    /* error: #f87272 */
+    }
+
+    /* Basic styles for prose since typography plugin isn't available via CDN */
+    .prose {
+      color: hsl(var(--bc));
+    }
+    .prose p, .prose ul, .prose ol {
+      margin-top: 1.25em;
+      margin-bottom: 1.25em;
+    }
+    .prose h2 {
+      margin-top: 1.6em;
+      margin-bottom: 0.8em;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .prose-invert {
+        --tw-prose-body: hsl(var(--bc));
+        --tw-prose-headings: hsl(var(--bc));
+    }
+
+    body {
+        /* Add a subtle background pattern for visual depth */
+        background-color: hsl(var(--b1));
+        background-image: radial-gradient(hsl(var(--b2)) 1px, hsl(var(--b1)) 1px);
+        background-size: 20px 20px;
+    }
+
+    /* Helper to hide scrollbars */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+  </style>
+
+  <script>
+    // Custom Tailwind CSS configuration to add our brand colors.
+    // This allows using classes like `bg-brand-primary`.
+    // We link them to the DaisyUI CSS variables for consistency.
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-primary': 'hsl(var(--p))',
+            'brand-secondary': 'hsl(var(--s))',
+            'text-primary': 'hsl(var(--bc))',
+            'text-secondary': '#64748b', // slate-500
+            'base-100': 'hsl(var(--b1))',
+            'base-200': 'hsl(var(--b2))',
+            'base-300': 'hsl(var(--b3))',
+          }
+        }
+      }
+    }
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://aistudiocdn.com/react@^19.2.0",
+      "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+      "react/": "https://aistudiocdn.com/react@^19.2.0/",
+      "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.4",
+      "@google/genai": "https://aistudiocdn.com/@google/genai@^1.24.0",
+      "lucide-react": "https://aistudiocdn.com/lucide-react@^0.545.0",
+      "framer-motion": "https://aistudiocdn.com/framer-motion@^12.0.0"
+    }
+  }
+  </script>
+</head>
+<body class="bg-base-100">
+  <div id="root"></div>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
